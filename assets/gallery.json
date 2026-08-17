@@ -1,0 +1,72 @@
+[
+  {
+    "id": "item-1",
+    "title": "Custom Photo Frame",
+    "category": "Photo Frames",
+    "image": "assets/images/photo-frame.svg",
+    "fallbackImage": "assets/images/photo-frame.svg",
+    "subtitle": "Wood & acrylic, engraved edges",
+    "description": "Handcrafted 3D photo frame with custom names, dates, and precision engraved border patterns.",
+    "tag": "Bestseller"
+  },
+  {
+    "id": "item-2",
+    "title": "3D Door & Desk Nameplate",
+    "category": "Nameplates",
+    "image": "assets/images/nameplate.svg",
+    "fallbackImage": "assets/images/nameplate.svg",
+    "subtitle": "For doors, desks & shelves",
+    "description": "Dimensional layered 3D nameplate crafted for modern homes, executive desks, and studio entrances.",
+    "tag": "Popular"
+  },
+  {
+    "id": "item-3",
+    "title": "Engraved Medals & Trophies",
+    "category": "Medals & Trophies",
+    "image": "assets/images/medals-trophies.svg",
+    "fallbackImage": "assets/images/medals-trophies.svg",
+    "subtitle": "Custom engraved awards",
+    "description": "Custom 3D printed awards, sports trophies, and corporate recognition plaques.",
+    "tag": "Corporate"
+  },
+  {
+    "id": "item-4",
+    "title": "Custom Memory Photo Book",
+    "category": "Photo Books",
+    "image": "assets/images/photo-book.svg",
+    "fallbackImage": "assets/images/photo-book.svg",
+    "subtitle": "Bound keepsake albums",
+    "description": "Hardcover keepsake albums with laser-etched covers and high quality memory pages.",
+    "tag": "New"
+  },
+  {
+    "id": "item-5",
+    "title": "Desk & Office Accessories",
+    "category": "Desk & Office",
+    "image": "assets/images/desk-gifts.svg",
+    "fallbackImage": "assets/images/desk-gifts.svg",
+    "subtitle": "Nameplates, pen stands, mugs",
+    "description": "Personalized desk organizers, pen holders, 3D printed desk gadgets, and custom mugs.",
+    "tag": "Utility"
+  },
+  {
+    "id": "item-6",
+    "title": "Anniversary Keepsake",
+    "category": "Anniversary Gifts",
+    "image": "assets/images/anniversary-gift.svg",
+    "fallbackImage": "assets/images/anniversary-gift.svg",
+    "subtitle": "Couple keepsakes & frames",
+    "description": "Meaningful romantic 3D printed keepsakes, couple silhouettes, and engraved memory pieces.",
+    "tag": "Romantic"
+  },
+  {
+    "id": "item-7",
+    "title": "3D Studio Hero Banner",
+    "category": "Custom Gifts",
+    "image": "assets/images/hero-banner.svg",
+    "fallbackImage": "assets/images/hero-banner.svg",
+    "subtitle": "Handcrafted Studio Model",
+    "description": "Precision 3D printed & laser-engraved hero banner model.",
+    "tag": "Studio Asset"
+  }
+]

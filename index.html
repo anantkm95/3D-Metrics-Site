@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="3D Metrics — Personalised photo frames, nameplates, trophy awards and keepsakes. Designed, 3D-crafted, and engraved in studio. Delivery across India.">
+<meta property="og:title" content="3D Metrics — Gifts, Engraved With Meaning">
+<meta property="og:description" content="Personalised photo frames, nameplates and keepsakes — designed, 3D-crafted and engraved by hand.">
+<title>3D Metrics — Gifts, Engraved With Meaning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #1E1420;
+    --ink-2: #2A1E2E;
+    --copper: #C97B4A;
+    --copper-light: #E3A672;
+    --parchment: #F3E9DD;
+    --warm-white: #FBF7F2;
+    --sage: #8A9A7E;
+    --charcoal: #2B2430;
+    --line: rgba(243,233,221,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Sora', sans-serif;
+    background:var(--warm-white);
+    color:var(--charcoal);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .display{font-family:'Fraunces', serif;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--copper);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;height:1px;
+    background:var(--copper);
+    display:inline-block;
+  }
+
+  /* ---------- GIFT TAG SIGNATURE ---------- */
+  .tag{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 22px 10px 30px;
+    background:var(--copper);
+    color:var(--warm-white);
+    font-weight:600;
+    font-size:14px;
+    clip-path:polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+    transition:transform .35s cubic-bezier(.2,.9,.3,1.3), box-shadow .35s ease;
+    box-shadow:0 6px 16px rgba(201,123,74,0.0);
+  }
+  .tag:hover{
+    transform:translateY(-3px) rotate(-1.5deg);
+    box-shadow:0 10px 22px rgba(201,123,74,0.35);
+  }
+  .tag .hole{
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--warm-white);
+    opacity:.85;
+    margin-left:2px;
+  }
+  .tag.ghost{
+    background:transparent;
+    border:1.5px solid var(--ink);
+    color:var(--ink);
+    clip-path:polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+  }
+  .tag.ghost .hole{background:var(--ink);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(30,20,32,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+    max-width:1120px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    font-weight:600;
+    color:var(--warm-white);
+    letter-spacing:0.01em;
+  }
+  .logo span{color:var(--copper);}
+  .nav-links{
+    display:flex; gap:32px;
+    font-size:14px; font-weight:500;
+    color:var(--parchment);
+  }
+  .nav-links a{ position:relative; opacity:.8; transition:opacity .2s; padding-bottom: 4px; }
+  .nav-links a::after{
+    content:''; position:absolute; bottom:0; left:0; width:0; height:2px;
+    background:var(--copper-light); transition:width .3s ease; border-radius:2px;
+  }
+  .nav-links a:hover{ opacity:1; }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{display:none;}
+  @media(min-width:860px){ .nav-cta{display:inline-flex;} }
+  .menu-btn{
+    display:flex; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer;
+    padding:6px; z-index:60; position:relative;
+  }
+  .menu-btn span{width:22px;height:2px;background:var(--parchment); transition:transform .25s ease, opacity .25s ease;}
+  @media(min-width:860px){ .menu-btn{display:none;} }
+  .nav-links{display:none;}
+  @media(min-width:860px){ .nav-links{display:flex;} }
+  @media(max-width:859px){
+    .nav-links.mobile-open{
+      display:flex; flex-direction:column; gap:0;
+      position:absolute; top:100%; left:0; right:0;
+      background:rgba(30,20,32,0.98); backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+      padding:8px 24px 18px;
+    }
+    .nav-links.mobile-open a{
+      padding:14px 0; font-size:15px;
+      border-bottom:1px solid rgba(243,233,221,0.08);
+    }
+    .nav-links.mobile-open a:last-child{ border-bottom:none; }
+  }
+  .menu-btn.is-open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .menu-btn.is-open span:nth-child(2){ opacity:0; }
+  .menu-btn.is-open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      linear-gradient(180deg, rgba(30,20,32,0.85) 0%, rgba(30,20,32,0.92) 55%, var(--ink) 100%),
+      radial-gradient(ellipse at 78% 18%, rgba(201,123,74,0.18), transparent 55%),
+      url('https://images.pexels.com/photos/4397882/pexels-photo-4397882.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat,
+      var(--ink);
+    color:var(--warm-white);
+    padding:140px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1fr; gap:48px; align-items:center;
+  }
+  @media(min-width:900px){ .hero-grid{grid-template-columns:1.1fr 0.9fr;} }
+  .hero h1{
+    font-size:clamp(38px, 7vw, 64px);
+    line-height:1.04;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:20px 0 22px;
+  }
+  .hero h1 em{ font-style:italic; color:var(--copper-light); }
+  .hero p.lead{
+    font-size:17px; line-height:1.6; color:var(--parchment); opacity:.85;
+    max-width:460px; margin-bottom:32px;
+  }
+  .btn-row{ display:flex; flex-wrap:wrap; gap:14px; }
+  .btn-primary{
+    background:var(--copper); color:var(--warm-white);
+    padding:14px 26px; font-weight:600; font-size:15px;
+    border-radius:100px; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(201,123,74,.35); }
+  .btn-ghost{
+    border:1.5px solid rgba(243,233,221,0.35); color:var(--warm-white);
+    padding:14px 26px; font-weight:600; font-size:15px; border-radius:100px;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .btn-ghost:hover{ border-color:var(--warm-white); background:rgba(243,233,221,0.06); }
+
+  /* Hero visual: stacked rotating gift tags */
+  .hero-visual{ position:relative; height:340px; }
+  .float-card{
+    position:absolute; width:220px; padding:22px 20px;
+    background:var(--parchment); color:var(--charcoal);
+    border-radius:6px;
+    box-shadow:0 22px 44px rgba(0,0,0,0.35);
+    font-size:13px; line-height:1.5;
+  }
+  .float-card .fc-title{ font-family:'Fraunces', serif; font-size:17px; font-weight:600; margin-bottom:6px; }
+  .float-card.c1{ top:0; left:8%; transform:rotate(-7deg); animation: floaty 6s ease-in-out infinite; }
+  .float-card.c2{ top:110px; left:38%; transform:rotate(4deg); background:var(--copper); color:var(--warm-white); animation: floaty 7s ease-in-out infinite 0.4s; }
+  .float-card.c3{ top:210px; left:6%; transform:rotate(2deg); animation: floaty 6.5s ease-in-out infinite 0.8s; width:190px;}
+  @keyframes floaty{
+    0%,100%{ transform:translateY(0) rotate(var(--r,0deg)); }
+    50%{ transform:translateY(-10px) rotate(var(--r,0deg)); }
+  }
+  .float-card.c1{ --r:-7deg; }
+  .float-card.c2{ --r:4deg; }
+  .float-card.c3{ --r:2deg; }
+  @media(max-width:899px){ .hero-visual{ display:none; } }
+
+  @media (prefers-reduced-motion: reduce){
+    .float-card{ animation:none !important; }
+    .tag:hover{ transform:none; }
+  }
+
+  /* ---------- SECTION HEADER ---------- */
+  .sec-head{ max-width:560px; margin-bottom:48px; }
+  .sec-head h2{
+    font-size:clamp(28px,4vw,40px); font-weight:600; margin-top:14px; line-height:1.1;
+  }
+  section{ padding:88px 0; scroll-margin-top: 90px; }
+
+  /* ---------- SERVICES ---------- */
+  .services{ background:var(--warm-white); }
+  .service-grid{
+    display:grid; grid-template-columns:1fr; gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  @media(min-width:700px){ .service-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media(min-width:1000px){ .service-grid{ grid-template-columns:repeat(4,1fr); } }
+  .service-grid{ border-color: rgba(43,36,48,0.1); background: rgba(43,36,48,0.1); }
+  .service-card{
+    background:var(--warm-white); padding:34px 26px;
+    display:flex; flex-direction:column; gap:14px;
+    transition:background .25s ease;
+  }
+  .service-card:hover{ background:#F8F1E8; }
+  .service-num{ font-family:'Fraunces', serif; font-size:14px; color:var(--copper); font-weight:600; }
+  .service-card h3{ font-family:'Fraunces', serif; font-size:20px; font-weight:600; }
+  .service-card p{ font-size:14px; line-height:1.6; color:#5A4F5E; }
+
+  /* ---------- GALLERY ---------- */
+  .gallery{ background:var(--ink); color:var(--warm-white); }
+  .gallery .sec-head p{ color:var(--parchment); opacity:.8; font-size:15px; margin-top:12px; line-height:1.6;}
+  .gal-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:18px;
+  }
+  @media(min-width:700px){ .gal-grid{ grid-template-columns:repeat(3,1fr); } }
+  .gal-card{
+    position:relative;
+    background:var(--ink-2);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    transition:transform .3s cubic-bezier(.2,.9,.3,1.2), border-color .3s ease;
+  }
+  .gal-card:hover{ transform:translateY(-6px) rotate(-1deg); border-color:var(--copper); }
+  .gal-img-wrap{
+    position:relative; width:100%; aspect-ratio:4/3; overflow:hidden;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(201,123,74,0.16), transparent 60%),
+      var(--ink-2);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .gal-img-wrap img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .gal-card:hover .gal-img-wrap img{ transform:scale(1.08); }
+  .gal-body{ padding:18px 20px 22px; text-align:center; }
+  .gal-card h4{ font-family:'Fraunces', serif; font-size:16px; font-weight:600; margin-bottom:6px; }
+  .gal-card p{ font-size:12.5px; color:var(--parchment); opacity:.7; margin-bottom: 6px; }
+
+  /* Dynamic Gallery & Uploader Styling */
+  .gal-header-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px;
+    margin-bottom: 24px;
+  }
+  .btn-upload {
+    background: linear-gradient(135deg, var(--copper), #A85A2A); color: var(--warm-white);
+    padding: 10px 20px; border-radius: 100px; font-weight: 600; font-size: 13.5px;
+    border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 14px rgba(201,123,74,0.3); transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-upload:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201,123,74,0.45); }
+  .gal-filters {
+    display: flex; gap: 10px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 32px;
+    scrollbar-width: thin;
+  }
+  .filter-btn {
+    background: var(--ink-2); color: var(--parchment); border: 1px solid var(--line);
+    padding: 8px 18px; border-radius: 100px; font-size: 13px; font-weight: 500;
+    cursor: pointer; white-space: nowrap; transition: all .2s ease; opacity: 0.85;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--copper); color: var(--warm-white); border-color: var(--copper); opacity: 1;
+  }
+  .gal-badge {
+    position: absolute; top: 12px; left: 12px; z-index: 5;
+    background: rgba(30,20,32,0.85); backdrop-filter: blur(4px);
+    color: var(--copper-light); border: 1px solid rgba(227,166,114,0.3);
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 4px 10px; border-radius: 100px;
+  }
+  .btn-card-order {
+    display: block; width: 100%; margin-top: 10px; padding: 8px 12px;
+    background: rgba(201,123,74,0.14); color: var(--copper-light); border: 1px solid rgba(201,123,74,0.3);
+    border-radius: 6px; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: center;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .btn-card-order:hover { background: var(--copper); color: var(--warm-white); border-color: var(--copper); }
+
+  /* UPLOAD MODAL */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(15,10,16,0.82); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-box {
+    background: var(--ink-2); color: var(--warm-white); border: 1px solid var(--line);
+    border-radius: 16px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+    padding: 28px; box-shadow: 0 24px 50px rgba(0,0,0,0.5); position: relative;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .modal-head h3 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; }
+  .modal-close { background: none; border: none; color: var(--parchment); font-size: 24px; cursor: pointer; opacity: 0.7; }
+  .modal-close:hover { opacity: 1; }
+  .drag-drop-area {
+    border: 2px dashed rgba(243,233,221,0.25); border-radius: 12px; padding: 28px 16px;
+    text-align: center; cursor: pointer; background: rgba(0,0,0,0.15); transition: border-color .2s ease, background .2s ease;
+    margin-bottom: 18px;
+  }
+  .drag-drop-area:hover, .drag-drop-area.drag-over { border-color: var(--copper); background: rgba(201,123,74,0.08); }
+  .drag-drop-area svg { width: 36px; height: 36px; stroke: var(--copper); margin-bottom: 8px; }
+  .drag-drop-area p { font-size: 13.5px; color: var(--parchment); opacity: 0.85; }
+  .drag-drop-area span { font-size: 12px; color: var(--copper-light); display: block; margin-top: 4px; }
+  .upload-preview { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .preview-thumb { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); }
+  .modal-box label { font-size: 12px; color: var(--parchment); opacity: 0.8; margin-bottom: 4px; }
+  .modal-box input, .modal-box select, .modal-box textarea {
+    background: var(--ink); color: var(--warm-white); border-color: var(--line);
+    margin-bottom: 14px;
+  }
+  .modal-box input:focus, .modal-box select:focus, .modal-box textarea:focus { border-color: var(--copper); }
+  .btn-submit-upload {
+    width: 100%; background: var(--copper); color: var(--warm-white); border: none;
+    padding: 13px; font-weight: 600; font-size: 14.5px; border-radius: 8px; cursor: pointer;
+    transition: background .2s ease;
+  }
+  .btn-submit-upload:hover { background: #b56c3e; }
+
+  /* ADMIN PORTAL STYLING */
+  .admin-bar {
+    display: none; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    background: rgba(201,123,74,0.12); border: 1px solid rgba(201,123,74,0.3);
+    padding: 12px 20px; border-radius: 12px; margin-bottom: 24px;
+  }
+  .admin-status { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--copper-light); }
+  .admin-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-admin-act {
+    background: var(--copper); color: var(--warm-white); border: none; padding: 7px 15px;
+    border-radius: 100px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: transform .2s ease;
+  }
+  .btn-admin-act:hover { transform: translateY(-1px); }
+  .btn-admin-ghost {
+    background: transparent; color: var(--parchment); border: 1px solid var(--line); padding: 7px 15px;
+    border-radius: 100px; font-size: 12.5px; font-weight: 500; cursor: pointer; transition: background .2s ease;
+  }
+  .btn-admin-ghost:hover { background: rgba(243,233,221,0.08); }
+  .admin-card-bar {
+    position: absolute; top: 10px; right: 10px; z-index: 10;
+    display: flex; gap: 6px;
+  }
+  .btn-card-act {
+    background: rgba(30,20,32,0.88); backdrop-filter: blur(4px); color: var(--warm-white);
+    border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font-size: 11px;
+    font-weight: 600; cursor: pointer; transition: background .2s ease;
+  }
+  .btn-card-act:hover { background: var(--copper); }
+  .btn-card-act.del:hover { background: #E53935; }
+
+  /* ---------- ABOUT ---------- */
+  .about{ background:var(--warm-white); }
+  .about-grid{ display:grid; grid-template-columns:1fr; gap:44px; align-items:center; }
+  @media(min-width:900px){ .about-grid{ grid-template-columns:0.9fr 1.1fr; } }
+  .about-img-wrap{
+    border-radius:14px; overflow:hidden; aspect-ratio:4/3;
+    box-shadow:0 24px 48px rgba(43,36,48,0.18);
+  }
+  .about-img-wrap img{ width:100%; height:100%; object-fit:cover; }
+  .about-content h2{ font-size:clamp(26px,4vw,36px); font-weight:600; margin:14px 0 18px; line-height:1.15; }
+  .about-content p{ font-size:14.5px; line-height:1.75; color:#5A4F5E; margin-bottom:14px; }
+  .about-content h4{ font-family:'Fraunces', serif; font-size:16px; font-weight:600; margin:22px 0 10px; color:var(--charcoal); }
+  .about-list, .about-checks{ list-style:none; display:grid; grid-template-columns:1fr; gap:8px; }
+  @media(min-width:520px){ .about-list, .about-checks{ grid-template-columns:1fr 1fr; } }
+  .about-list li, .about-checks li{ font-size:13.5px; color:#5A4F5E; display:flex; align-items:center; gap:8px; }
+  .about-list li::before{ content:''; width:6px; height:6px; border-radius:50%; background:var(--copper); flex:none; }
+  .about-checks li::before{ content:'✓'; color:var(--sage); font-weight:700; font-size:13px; }
+  .about-tagline{
+    font-family:'Fraunces', serif; font-style:italic; font-size:17px;
+    color:var(--copper); margin-top:24px; border-top:1px solid rgba(43,36,48,0.1); padding-top:20px;
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process{ background:var(--parchment); }
+  .proc-grid{ display:grid; grid-template-columns:1fr; gap:36px; }
+  @media(min-width:800px){ .proc-grid{ grid-template-columns:repeat(3,1fr); } }
+  .proc-step{ position:relative; padding-left:0; }
+  .proc-step .n{
+    font-family:'Fraunces', serif; font-size:44px; font-weight:600; color:var(--copper);
+    line-height:1; margin-bottom:10px; opacity:.9;
+  }
+  .proc-step h3{ font-family:'Fraunces', serif; font-size:19px; font-weight:600; margin-bottom:8px; }
+  .proc-step p{ font-size:14px; color:#5A4F5E; line-height:1.6; }
+
+  /* ---------- ORDER FORM ---------- */
+  .order{ background:var(--warm-white); }
+  .order-wrap{
+    display:grid; grid-template-columns:1fr; gap:40px;
+    background:var(--ink); border-radius:16px; overflow:hidden;
+  }
+  @media(min-width:900px){ .order-wrap{ grid-template-columns:0.85fr 1.15fr; } }
+  .order-info{ padding:44px 36px; color:var(--warm-white); }
+  .order-info h2{ font-family:'Fraunces', serif; font-size:30px; font-weight:600; margin:14px 0 16px; }
+  .order-info p{ color:var(--parchment); opacity:.8; font-size:14.5px; line-height:1.7; margin-bottom:24px; }
+  .info-line{ display:flex; gap:10px; align-items:center; font-size:14px; margin-bottom:10px; color:var(--parchment); }
+  .info-line .dot{ width:6px;height:6px;border-radius:50%;background:var(--copper); flex:none; }
+
+  .order-form{ background:var(--warm-white); padding:44px 36px; }
+  .form-row{ display:grid; grid-template-columns:1fr; gap:16px; margin-bottom:16px; }
+  @media(min-width:520px){ .form-row.two{ grid-template-columns:1fr 1fr; } }
+  label{ font-size:12.5px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; color:#7A6E7E; display:block; margin-bottom:6px; }
+  input, select, textarea{
+    width:100%; padding:12px 14px; border:1.5px solid #E4D9CB; border-radius:8px;
+    font-family:'Sora',sans-serif; font-size:14.5px; background:var(--warm-white); color:var(--charcoal);
+    transition:border-color .2s ease;
+  }
+  input:focus, select:focus, textarea:focus{ outline:none; border-color:var(--copper); }
+  textarea{ resize:vertical; min-height:90px; }
+  .submit-row{ margin-top:6px; }
+  .btn-order{
+    width:100%; background:var(--copper); color:var(--warm-white); border:none;
+    padding:15px; font-weight:600; font-size:15px; border-radius:8px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-order:hover{ transform:translateY(-2px); box-shadow:0 10px 22px rgba(201,123,74,.3); }
+  .form-hint{ font-size:12px; color:#8A7E8E; margin-top:10px; text-align:center; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{ background:var(--ink); color:var(--parchment); padding:64px 0 28px; }
+  .foot-grid{ display:grid; grid-template-columns:1fr; gap:40px; margin-bottom:48px; }
+  @media(min-width:800px){ .foot-grid{ grid-template-columns:1.3fr 1fr 1fr; } }
+  .foot-brand .logo{ margin-bottom:14px; }
+  .foot-brand p{ font-size:14px; opacity:.7; line-height:1.7; max-width:320px; }
+  .foot-col h5{ font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--copper); margin-bottom:16px; }
+  .foot-col a, .foot-col p{ display:block; font-size:14px; opacity:.8; margin-bottom:10px; }
+  .foot-col a:hover{ opacity:1; color:var(--copper-light); }
+  .foot-bottom{
+    border-top:1px solid var(--line); padding-top:22px;
+    display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between;
+    font-size:12.5px; opacity:.55;
+  }
+
+  /* ---------- WHATSAPP FLOAT ---------- */
+  .wa-float{
+    position:fixed; bottom:22px; right:22px; z-index:60;
+    width:58px; height:58px; border-radius:50%;
+    background:#25D366; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px rgba(37,211,102,0.45);
+    transition:transform .25s ease;
+    animation: wa-pulse 2.5s infinite;
+  }
+  @keyframes wa-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.6); }
+    70% { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+  .wa-float:hover{ transform:scale(1.08); }
+  .wa-float svg{ width:30px; height:30px; }
+
+  @media(max-width:640px){
+    section{ padding:64px 0; }
+    .hero{ padding:120px 0 70px; }
+    .order-info, .order-form{ padding:32px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">3D <span>Metrics</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gifts</a>
+      <a href="#order">Order</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a class="tag nav-cta" href="#order"><span>Order Now</span><span class="hole"></span></a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open'); this.classList.toggle('is-open');">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">CUSTOM · 3D CRAFTED · ENGRAVED</div>
+      <h1>Gifts, engraved<br><em>with meaning.</em></h1>
+      <p class="lead">Personalised photo frames, nameplates and keepsakes — designed, 3D-crafted and engraved by hand, delivered to your door across India.</p>
+      <div class="btn-row">
+        <a href="#gallery" class="btn-primary">Browse Gifts →</a>
+        <a href="https://wa.me/917819816636?text=Hi%203D%20Metrics%2C%20I%27d%20like%20to%20know%20more%20about%20your%20gifts." target="_blank" class="btn-ghost">Order on WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="float-card c1">
+        <div class="fc-title">Nameplate</div>
+        For every doorway that deserves a story.
+      </div>
+      <div class="float-card c2">
+        <div class="fc-title">Photo Frame</div>
+        A memory, shaped in wood and light.
+      </div>
+      <div class="float-card c3">
+        <div class="fc-title">Keepsake</div>
+        Small things, kept for a lifetime.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What we do</div>
+      <h2 class="display">Every gift, made to be kept — not unwrapped once and forgotten.</h2>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3 class="display">Personalisation</h3>
+        <p>Names, dates and photos, worked into every piece — no two orders leave our studio the same.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3 class="display">3D Craft Printing</h3>
+        <p>Layered, dimensional pieces built with precision printing for texture you can actually feel.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3 class="display">Laser Engraving</h3>
+        <p>Fine, permanent detail on wood, acrylic and metal — sharp lines that don't fade or peel.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3 class="display">Gift Wrap &amp; Delivery</h3>
+        <p>Wrapped by hand, boxed with care, and shipped safely anywhere in India.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-img-wrap">
+      <img src="https://images.pexels.com/photos/26969660/pexels-photo-26969660.jpeg?auto=compress&cs=tinysrgb&w=900" alt="3D printer creating a precision object" loading="lazy">
+    </div>
+    <div class="about-content">
+      <div class="eyebrow">About Us</div>
+      <h2 class="display">Turning ideas into reality with 3D printing.</h2>
+      <p>At <strong>3D Metrics</strong>, we're passionate about transforming innovative ideas into high-quality physical products through advanced 3D printing technology. Whether you're an entrepreneur, designer, engineer, student, or hobbyist, we provide reliable and affordable 3D printing solutions tailored to your needs.</p>
+      <p>Our mission is to make rapid prototyping and custom manufacturing accessible to everyone. Using modern techniques and premium materials, we deliver precise, durable, and visually impressive prints that help bring your concepts to life.</p>
+
+      <h4>What We Offer</h4>
+      <ul class="about-list">
+        <li>Custom 3D Printing Services</li>
+        <li>Rapid Prototyping</li>
+        <li>Product Design &amp; Modeling</li>
+        <li>Functional Parts Manufacturing</li>
+        <li>Architectural &amp; Engineering Models</li>
+        <li>Personalized Gifts &amp; Creative Projects</li>
+      </ul>
+
+      <h4>Why Choose Us?</h4>
+      <ul class="about-checks">
+        <li>High-Quality Prints</li>
+        <li>Fast Turnaround Time</li>
+        <li>Affordable Pricing</li>
+        <li>Expert Technical Support</li>
+        <li>Customer-Centric Approach</li>
+      </ul>
+
+      <p class="about-tagline">Let's build the future, one layer at a time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="gal-header-row">
+      <div class="sec-head" style="margin-bottom:0;">
+        <div class="eyebrow">The collection</div>
+        <h2 class="display">Gifts for every reason to remember someone.</h2>
+        <p>Explore our studio collection or click "Order This Gift" to customize on WhatsApp.</p>
+      </div>
+      <button class="btn-upload" id="openAdminLoginBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span id="adminBtnText">Studio Admin 🔐</span>
+      </button>
+    </div>
+
+    <!-- Admin Status Toolbar (Visible when logged in) -->
+    <div class="admin-bar" id="adminBar">
+      <div class="admin-status">
+        <span>🔐 Studio Admin Mode Active</span>
+      </div>
+      <div class="admin-actions">
+        <button class="btn-admin-act" id="adminAddGiftBtn">+ Add New Gift Item</button>
+        <button class="btn-admin-ghost" id="adminExportJsonBtn">📥 Export gallery.json</button>
+        <button class="btn-admin-ghost" id="adminLogoutBtn">🚪 Exit Admin</button>
+      </div>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="gal-filters" id="galFilters">
+      <button class="filter-btn active" data-category="all">All Items</button>
+      <button class="filter-btn" data-category="Photo Frames">Photo Frames</button>
+      <button class="filter-btn" data-category="Nameplates">Nameplates</button>
+      <button class="filter-btn" data-category="Medals &amp; Trophies">Medals &amp; Trophies</button>
+      <button class="filter-btn" data-category="Photo Books">Photo Books</button>
+      <button class="filter-btn" data-category="Desk &amp; Office">Desk &amp; Office</button>
+      <button class="filter-btn" data-category="Anniversary Gifts">Anniversary Gifts</button>
+      <button class="filter-btn" data-category="Custom Uploads">Custom Uploads</button>
+    </div>
+
+    <!-- Dynamic Grid Container -->
+    <div class="gal-grid" id="galGrid">
+      <!-- Dynamically Populated by JavaScript -->
+    </div>
+  </div>
+</section>
+
+<!-- Admin Passcode Login Modal -->
+<div class="modal-backdrop" id="adminLoginModal">
+  <div class="modal-box" style="max-width: 400px; text-align: center;">
+    <div class="modal-head">
+      <h3>Studio Admin Login</h3>
+      <button class="modal-close" id="closeAdminLoginModal">&times;</button>
+    </div>
+    <form id="adminLoginForm">
+      <p style="font-size: 13.5px; color: var(--parchment); opacity: 0.85; margin-bottom: 16px;">
+        Enter your admin password to manage gift catalog items, add new products, edit, or delete.
+      </p>
+      <label for="adminPasscode" style="text-align: left; display: block; margin-bottom: 6px;">Admin Password</label>
+      <div class="pass-input-wrap" style="position: relative; margin-bottom: 14px;">
+        <input type="password" id="adminPasscode" placeholder="Enter admin password" required autocomplete="current-password" style="padding-right: 44px; width: 100%;">
+        <button type="button" id="togglePassEye" aria-label="Toggle password visibility" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--copper-light); cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center;">
+          <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+      <p id="loginError" style="color: #ff6b6b; font-size: 12.5px; display: none; margin-bottom: 12px;">Incorrect password.</p>
+      <button type="submit" class="btn-submit-upload">Unlock Admin Portal</button>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Add / Edit Gift Modal -->
+<div class="modal-backdrop" id="adminGiftModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="giftModalTitle">Add New Gift Item</h3>
+      <button class="modal-close" id="closeGiftModal">&times;</button>
+    </div>
+    <form id="adminGiftForm">
+      <input type="hidden" id="editItemId">
+
+      <div class="drag-drop-area" id="dropZone">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+        <p><strong>Click to browse</strong> or drag &amp; drop gift images</p>
+        <span>Supports JPG, PNG, WEBP, SVG</span>
+        <input type="file" id="giftFileInput" accept="image/*" style="display:none;">
+      </div>
+      <div class="upload-preview" id="uploadPreview"></div>
+
+      <div>
+        <label for="uploadImageUrl">Or Image URL / Path (Optional)</label>
+        <input type="text" id="uploadImageUrl" placeholder="e.g. assets/images/custom.jpg or https://...">
+      </div>
+
+      <div>
+        <label for="uploadTitle">Gift Title / Product Name</label>
+        <input type="text" id="uploadTitle" placeholder="e.g. Custom 3D Acrylic Frame" required>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div>
+          <label for="uploadCategory">Category</label>
+          <select id="uploadCategory">
+            <option>Photo Frames</option>
+            <option>Nameplates</option>
+            <option>Medals &amp; Trophies</option>
+            <option>Photo Books</option>
+            <option>Desk &amp; Office</option>
+            <option>Anniversary Gifts</option>
+            <option selected>Custom Gifts</option>
+          </select>
+        </div>
+        <div>
+          <label for="uploadTag">Badge Tag</label>
+          <select id="uploadTag">
+            <option value="">No Badge</option>
+            <option value="Bestseller">Bestseller</option>
+            <option value="Popular">Popular</option>
+            <option value="New">New</option>
+            <option value="Corporate">Corporate</option>
+            <option value="Romantic">Romantic</option>
+            <option value="Custom">Custom</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="uploadSubtitle">Subtitle / Highlight Line</label>
+        <input type="text" id="uploadSubtitle" placeholder="e.g. Wood &amp; acrylic, engraved edges">
+      </div>
+
+      <div>
+        <label for="uploadDesc">Full Description</label>
+        <textarea id="uploadDesc" rows="2" placeholder="Material, customization options, production details..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit-upload" id="submitGiftBtn">Save &amp; Update Catalog</button>
+    </form>
+  </div>
+</div>
+
+<section class="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How it works</div>
+      <h2 class="display">From your idea to their doorstep.</h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-step">
+        <div class="n display">01</div>
+        <h3>Choose &amp; personalise</h3>
+        <p>Pick a piece from the collection and send us the names, dates or photo you'd like on it — over the form or WhatsApp.</p>
+      </div>
+      <div class="proc-step">
+        <div class="n display">02</div>
+        <h3>We craft it by hand</h3>
+        <p>Your design is 3D-printed or engraved in our studio and checked piece by piece before it's packed.</p>
+      </div>
+      <div class="proc-step">
+        <div class="n display">03</div>
+        <h3>Wrapped &amp; delivered</h3>
+        <p>Gift-wrapped and shipped with tracking, so it reaches them exactly when you need it to.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="wrap">
+    <div class="order-wrap">
+      <div class="order-info">
+        <div class="eyebrow">Place an order</div>
+        <h2 class="display">Tell us what you're<br>celebrating.</h2>
+        <p>Fill in the details and we'll open WhatsApp with your order ready to send — we'll confirm design, price and delivery time with you directly.</p>
+        <div class="info-line"><span class="dot"></span> Replies within a few hours</div>
+        <div class="info-line"><span class="dot"></span> Ships across India, 3–6 days</div>
+        <div class="info-line"><span class="dot"></span> Free gift-wrap on every order</div>
+      </div>
+      <div class="order-form">
+        <form id="orderForm">
+          <div class="form-row two">
+            <div>
+              <label for="name">Your name</label>
+              <input type="text" id="name" placeholder="Full name" required>
+            </div>
+            <div>
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" placeholder="10-digit mobile" required>
+            </div>
+          </div>
+          <div class="form-row two">
+            <div>
+              <label for="gift">Gift type</label>
+              <select id="gift">
+                <option>Photo Frame</option>
+                <option>Nameplate</option>
+                <option>Medal / Trophy</option>
+                <option>Photo Book</option>
+                <option>Desk &amp; Office Gift</option>
+                <option>Anniversary Gift</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div>
+              <label for="qty">Quantity</label>
+              <input type="number" id="qty" min="1" value="1">
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="msg">Personalisation details</label>
+              <textarea id="msg" placeholder="Names, dates, occasion, or anything else we should know"></textarea>
+            </div>
+          </div>
+          <div class="submit-row">
+            <button type="submit" class="btn-order">
+              Send Order on WhatsApp
+            </button>
+            <p class="form-hint">This opens WhatsApp with your order pre-filled — nothing is charged yet.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">3D <span>Metrics</span></div>
+        <p>A small studio crafting personalised, 3D-printed and engraved gifts — for the people who deserve more than something off a shelf.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="tel:+917819816636">+91 78198 16636</a>
+        <a href="mailto:vssvprintola@gmail.com">vssvprintola@gmail.com</a>
+        <p>Sanjay Palace, Agra, Uttar Pradesh - 282003</p>
+      </div>
+      <div class="foot-col">
+        <h5>Studio</h5>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gift Collection</a>
+        <a href="#order">Place an Order</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 3D Metrics. All gifts made to order.</span>
+      <span>Designed &amp; crafted in Agra, UP</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/917819816636?text=Hi%203D%20Metrics%2C%20I%27d%20like%20to%20place%20an%20order." target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="white"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.31.63 4.47 1.72 6.32L4 29l7.85-1.66A11.94 11.94 0 0 0 16 27c6.627 0 12-5.373 12-12S22.628 3 16.001 3Zm0 21.7c-1.94 0-3.75-.55-5.28-1.5l-.38-.23-4.66.99.99-4.54-.25-.4A9.63 9.63 0 0 1 5.3 15c0-5.9 4.8-10.7 10.7-10.7S26.7 9.1 26.7 15 21.9 24.7 16 24.7Zm5.9-8.02c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.6-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.68 0 1.58 1.15 3.11 1.31 3.32.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.84.68.77.24 1.47.21 2.03.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>
+</a>
+
+<script src="gallery.js"></script>
+</body>
+</html>

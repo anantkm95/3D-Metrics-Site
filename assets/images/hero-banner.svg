@@ -1,0 +1,32 @@
+<svg width="1600" height="500" viewBox="0 0 1600 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glowA" cx="80%" cy="15%" r="60%">
+      <stop offset="0%" stop-color="#C97B4A" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#C97B4A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="8%" cy="90%" r="55%">
+      <stop offset="0%" stop-color="#8A9A7E" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#8A9A7E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bgHero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#241A28"/>
+      <stop offset="100%" stop-color="#1E1420"/>
+    </linearGradient>
+    <pattern id="grain" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="34" stroke="#F3E9DD" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="500" fill="url(#bgHero)"/>
+  <rect width="1600" height="500" fill="url(#grain)"/>
+  <rect width="1600" height="500" fill="url(#glowA)"/>
+  <rect width="1600" height="500" fill="url(#glowB)"/>
+  <!-- decorative ribbon-tag shapes -->
+  <g opacity="0.9">
+    <polygon points="1180,120 1400,120 1400,260 1180,260 1140,190" fill="none" stroke="#C97B4A" stroke-width="2" stroke-opacity="0.5"/>
+    <circle cx="1170" cy="190" r="4" fill="#C97B4A" fill-opacity="0.6"/>
+  </g>
+  <g opacity="0.7" transform="translate(120,300)">
+    <polygon points="0,0 160,0 160,90 0,90 -30,45" fill="none" stroke="#8A9A7E" stroke-width="2" stroke-opacity="0.4"/>
+    <circle cx="-20" cy="45" r="3" fill="#8A9A7E" fill-opacity="0.5"/>
+  </g>
+</svg>

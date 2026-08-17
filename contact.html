@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contact 3D Metrics studio for custom 3D printing, laser engraving, nameplates and personalized gifts in Agra, India.">
+<meta property="og:title" content="Contact — 3D Metrics Studio">
+<meta property="og:description" content="Get in touch with 3D Metrics for custom gift orders, 3D printing consultations, and studio location details.">
+<title>Contact — 3D Metrics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #1E1420;
+    --ink-2: #2A1E2E;
+    --copper: #C97B4A;
+    --copper-light: #E3A672;
+    --parchment: #F3E9DD;
+    --warm-white: #FBF7F2;
+    --sage: #8A9A7E;
+    --charcoal: #2B2430;
+    --line: rgba(243,233,221,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Sora', sans-serif;
+    background:var(--warm-white);
+    color:var(--charcoal);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{text-decoration:none;color:inherit;}
+  .display{font-family:'Fraunces', serif;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-size:12px; letter-spacing:0.18em; text-transform:uppercase; font-weight:600;
+    color:var(--copper); display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:22px;height:1px; background:var(--copper); display:inline-block; }
+
+  .tag{
+    position:relative; display:inline-flex; align-items:center; gap:8px;
+    padding:10px 22px 10px 30px; background:var(--copper); color:var(--warm-white);
+    font-weight:600; font-size:14px;
+    clip-path:polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+    transition:transform .35s cubic-bezier(.2,.9,.3,1.3), box-shadow .35s ease;
+  }
+  .tag:hover{ transform:translateY(-3px) rotate(-1.5deg); box-shadow:0 10px 22px rgba(201,123,74,0.35); }
+  .tag .hole{ width:6px;height:6px; border-radius:50%; background:var(--warm-white); opacity:.85; margin-left:2px; }
+
+  /* NAV */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(30,20,32,0.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1120px; margin:0 auto; }
+  .logo{ font-family:'Fraunces', serif; font-size:20px; font-weight:600; color:var(--warm-white); }
+  .logo span{ color:var(--copper); }
+  .nav-links{ display:none; gap:32px; font-size:14px; font-weight:500; color:var(--parchment); }
+  @media(min-width:860px){ .nav-links{ display:flex; } }
+  .nav-links a{ opacity:.8; transition:opacity .2s; }
+  .nav-links a:hover{ opacity:1; }
+  .nav-links a.active{ opacity:1; color:var(--copper-light); }
+  .nav-cta{ display:none; }
+  @media(min-width:860px){ .nav-cta{ display:inline-flex; } }
+  .menu-btn{ display:flex; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; z-index:60; position:relative; }
+  .menu-btn span{ width:22px;height:2px;background:var(--parchment); transition:transform .25s ease, opacity .25s ease; }
+  @media(min-width:860px){ .menu-btn{ display:none; } }
+  @media(max-width:859px){
+    .nav-links.mobile-open{
+      display:flex; flex-direction:column; gap:0;
+      position:absolute; top:100%; left:0; right:0;
+      background:rgba(30,20,32,0.98); backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+      padding:8px 24px 18px;
+    }
+    .nav-links.mobile-open a{ padding:14px 0; font-size:15px; border-bottom:1px solid rgba(243,233,221,0.08); }
+    .nav-links.mobile-open a:last-child{ border-bottom:none; }
+  }
+  .menu-btn.is-open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .menu-btn.is-open span:nth-child(2){ opacity:0; }
+  .menu-btn.is-open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  /* PAGE HERO */
+  .page-hero{
+    background:
+      radial-gradient(ellipse at 82% 10%, rgba(201,123,74,0.22), transparent 55%),
+      radial-gradient(ellipse at 8% 90%, rgba(138,154,126,0.14), transparent 50%),
+      var(--ink);
+    color:var(--warm-white);
+    padding:150px 0 70px;
+    text-align:center;
+  }
+  .page-hero h1{ font-size:clamp(34px,6vw,54px); font-weight:600; margin:16px 0 14px; }
+  .page-hero p{ color:var(--parchment); opacity:.8; max-width:480px; margin:0 auto; font-size:15.5px; line-height:1.6; }
+
+  section{ padding:80px 0; scroll-margin-top: 90px; }
+
+  /* CONTACT GRID */
+  .contact-wrap{
+    display:grid; grid-template-columns:1fr; gap:40px;
+    background:var(--ink); border-radius:16px; overflow:hidden;
+  }
+  @media(min-width:900px){ .contact-wrap{ grid-template-columns:0.85fr 1.15fr; } }
+  .contact-info{ padding:48px 36px; color:var(--warm-white); }
+  .contact-info h2{ font-family:'Fraunces', serif; font-size:28px; font-weight:600; margin:14px 0 16px; }
+  .contact-info > p{ color:var(--parchment); opacity:.8; font-size:14.5px; line-height:1.7; margin-bottom:28px; }
+
+  .info-card{ display:flex; gap:14px; margin-bottom:22px; }
+  .info-card .ic{
+    width:40px; height:40px; border-radius:50%; background:rgba(201,123,74,0.15);
+    display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  .info-card .ic svg{ width:19px; height:19px; }
+  .info-card h4{ font-size:13.5px; font-weight:600; margin-bottom:3px; }
+  .info-card p, .info-card a{ font-size:14px; color:var(--parchment); opacity:.85; line-height:1.5; }
+  .info-card a:hover{ color:var(--copper-light); opacity:1; }
+
+  .socials{ display:flex; gap:12px; margin-top:26px; }
+  .socials a{
+    width:38px; height:38px; border-radius:50%; border:1.5px solid rgba(243,233,221,.3);
+    display:flex; align-items:center; justify-content:center; transition:border-color .2s ease, background .2s ease;
+  }
+  .socials a:hover{ border-color:var(--copper); background:rgba(201,123,74,.12); }
+  .socials svg{ width:16px; height:16px; fill:var(--warm-white); }
+
+  .contact-form{ background:var(--warm-white); padding:48px 36px; }
+  .form-row{ display:grid; grid-template-columns:1fr; gap:16px; margin-bottom:16px; }
+  @media(min-width:520px){ .form-row.two{ grid-template-columns:1fr 1fr; } }
+  label{ font-size:12.5px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; color:#7A6E7E; display:block; margin-bottom:6px; }
+  input, select, textarea{
+    width:100%; padding:12px 14px; border:1.5px solid #E4D9CB; border-radius:8px;
+    font-family:'Sora',sans-serif; font-size:14.5px; background:var(--warm-white); color:var(--charcoal);
+    transition:border-color .2s ease;
+  }
+  input:focus, select:focus, textarea:focus{ outline:none; border-color:var(--copper); }
+  textarea{ resize:vertical; min-height:110px; }
+  .btn-order{
+    width:100%; background:var(--copper); color:var(--warm-white); border:none;
+    padding:15px; font-weight:600; font-size:15px; border-radius:8px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-order:hover{ transform:translateY(-2px); box-shadow:0 10px 22px rgba(201,123,74,.3); }
+  .form-hint{ font-size:12px; color:#8A7E8E; margin-top:10px; text-align:center; }
+
+  /* MAP + HOURS */
+  .map-section{ background:var(--parchment); }
+  .map-grid{ display:grid; grid-template-columns:1fr; gap:32px; }
+  @media(min-width:800px){ .map-grid{ grid-template-columns:1.4fr 1fr; } }
+  .map-box{
+    background:var(--ink-2); border-radius:14px; min-height:280px;
+    display:flex; align-items:center; justify-content:center; color:var(--parchment);
+    text-align:center; padding:30px; border:1px solid var(--line);
+  }
+  .map-box svg{ width:36px; height:36px; margin-bottom:12px; }
+  .map-box p{ font-size:13.5px; opacity:.75; max-width:280px; margin:0 auto; }
+  .hours-card{ background:var(--warm-white); border-radius:14px; padding:32px 28px; border:1px solid rgba(43,36,48,0.08); }
+  .hours-card h3{ font-family:'Fraunces', serif; font-size:20px; font-weight:600; margin-bottom:18px; }
+  .hours-row{ display:flex; justify-content:space-between; font-size:14px; padding:10px 0; border-bottom:1px solid rgba(43,36,48,0.08); }
+  .hours-row:last-child{ border-bottom:none; }
+  .hours-row span:first-child{ color:#5A4F5E; }
+  .hours-row span:last-child{ font-weight:600; }
+
+  footer{ background:var(--ink); color:var(--parchment); padding:44px 0 24px; text-align:center; }
+  footer .logo{ justify-content:center; display:inline-flex; margin-bottom:10px; }
+  footer p{ font-size:12.5px; opacity:.55; }
+
+  .wa-float{
+    position:fixed; bottom:22px; right:22px; z-index:60;
+    width:58px; height:58px; border-radius:50%;
+    background:#25D366; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px rgba(37,211,102,0.45);
+    transition:transform .25s ease;
+    animation: wa-pulse 2.5s infinite;
+  }
+  @keyframes wa-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.6); }
+    70% { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+  .wa-float:hover{ transform:scale(1.08); }
+  .wa-float svg{ width:30px; height:30px; }
+
+  @media (prefers-reduced-motion: reduce){ .tag:hover{ transform:none; } }
+  @media(max-width:640px){
+    section{ padding:56px 0; }
+    .page-hero{ padding:130px 0 56px; }
+    .contact-info, .contact-form{ padding:32px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">3D <span>Metrics</span></div>
+    <div class="nav-links">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#gallery">Gifts</a>
+      <a href="index.html#order">Order</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+    <a class="tag nav-cta" href="index.html#order"><span>Order Now</span><span class="hole"></span></a>
+    <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open'); this.classList.toggle('is-open');"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">GET IN TOUCH</div>
+    <h1 class="display">Let's talk<br>about your gift.</h1>
+    <p>Questions about a design, delivery, or a custom idea — reach us however's easiest for you.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <div class="eyebrow">Reach us</div>
+        <h2 class="display">We reply within a few hours.</h2>
+        <p>For urgent orders or quick questions, WhatsApp is fastest. For everything else, the form or email works just as well.</p>
+
+        <div class="info-card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E3A672" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+          <div><h4>Phone / WhatsApp</h4><a href="tel:+917819816636">+91 78198 16636</a></div>
+        </div>
+
+        <div class="info-card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E3A672" stroke-width="1.6"><path d="M4 4h16v16H4z" fill="none" stroke="none"/><path d="M22 6 12 13 2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
+          <div><h4>Email</h4><a href="mailto:vssvprintola@gmail.com">vssvprintola@gmail.com</a></div>
+        </div>
+
+        <div class="info-card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E3A672" stroke-width="1.6"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h4>Studio address</h4><p>Sanjay Palace, Agra, Uttar Pradesh - 282003</p></div>
+        </div>
+
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.22.6 1.77 1.15.55.55.9 1.11 1.15 1.77.25.64.42 1.37.47 2.43.05 1.06.06 1.42.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.42.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.22 1.15-1.77A4.9 4.9 0 0 1 5.45 2.53c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.3 2 12 2Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.2-8.4a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H16.7V3.6C16.4 3.55 15.4 3.5 14.2 3.5c-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3.1h2.7V21h3.5Z"/></svg></a>
+          <a href="https://wa.me/917819816636" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2Zm0 18c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A7.9 7.9 0 0 1 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8Z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="form-row two">
+            <div>
+              <label for="cname">Your name</label>
+              <input type="text" id="cname" placeholder="Full name" required>
+            </div>
+            <div>
+              <label for="cphone">Phone / WhatsApp</label>
+              <input type="tel" id="cphone" placeholder="10-digit mobile" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="cemail">Email (optional)</label>
+              <input type="email" id="cemail" placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="csubject">What's this about?</label>
+              <select id="csubject">
+                <option>General question</option>
+                <option>Order status</option>
+                <option>Custom design request</option>
+                <option>Bulk / corporate order</option>
+                <option>Something else</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="cmsg">Message</label>
+              <textarea id="cmsg" placeholder="Tell us a bit about what you need" required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-order">Send on WhatsApp</button>
+          <p class="form-hint">Opens WhatsApp with your message ready to send.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section">
+  <div class="wrap">
+    <div class="map-grid">
+      <div class="map-box">
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E3A672" stroke-width="1.4"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <p><strong>3D Metrics Studio</strong><br>Sanjay Palace, Agra, Uttar Pradesh - 282003<br><br><a href="https://maps.google.com/?q=Sanjay+Palace+Agra" target="_blank" style="color:var(--copper-light); text-decoration:underline;">Open in Google Maps →</a></p>
+        </div>
+      </div>
+      <div class="hours-card">
+        <h3 class="display">Studio hours</h3>
+        <div class="hours-row"><span>Monday – Friday</span><span>10:00 – 19:00</span></div>
+        <div class="hours-row"><span>Saturday</span><span>10:00 – 17:00</span></div>
+        <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+        <div class="hours-row"><span>WhatsApp orders</span><span>Every day</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">3D <span>Metrics</span></div>
+    <p>© 2026 3D Metrics. All gifts made to order.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/917819816636?text=Hi%203D%20Metrics%2C%20I%27d%20like%20to%20get%20in%20touch." target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="white"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.31.63 4.47 1.72 6.32L4 29l7.85-1.66A11.94 11.94 0 0 0 16 27c6.627 0 12-5.373 12-12S22.628 3 16.001 3Zm0 21.7c-1.94 0-3.75-.55-5.28-1.5l-.38-.23-4.66.99.99-4.54-.25-.4A9.63 9.63 0 0 1 5.3 15c0-5.9 4.8-10.7 10.7-10.7S26.7 9.1 26.7 15 21.9 24.7 16 24.7Zm5.9-8.02c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.6-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.1-1.12 2.68 0 1.58 1.15 3.11 1.31 3.32.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.84.68.77.24 1.47.21 2.03.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>
+</a>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('cname').value.trim();
+    const phone = document.getElementById('cphone').value.trim();
+    const email = document.getElementById('cemail').value.trim();
+    const subject = document.getElementById('csubject').value;
+    const msg = document.getElementById('cmsg').value.trim();
+
+    let text = `Hi 3D Metrics, I have a query:\n`;
+    text += `Name: ${name}\n`;
+    text += `Phone: ${phone}\n`;
+    if(email) text += `Email: ${email}\n`;
+    text += `Subject: ${subject}\n`;
+    text += `Message: ${msg}\n`;
+
+    const url = `https://wa.me/917819816636?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+  });
+
+  document.querySelectorAll('.nav-links a').forEach(link=>{
+    link.addEventListener('click', ()=>{
+      document.querySelector('.nav-links').classList.remove('mobile-open');
+      document.querySelector('.menu-btn').classList.remove('is-open');
+    });
+  });
+</script>
+
+</body>
+</html>
